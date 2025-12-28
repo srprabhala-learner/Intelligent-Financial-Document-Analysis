@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<!-- saved from url=(0092)file:///home/srprabhala/Documents/Learning/Portfolio/IntelligentDocumentsystem/frontend.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./frontend_files/client"></script>
+
+    
+    <link rel="icon" type="image/svg+xml" href="http://localhost:5173/vite.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>frontend</title>
+  <style type="text/css" data-vite-dev-id="/home/srprabhala/Documents/Learning/llm-council/frontend/src/index.css">:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Global markdown styling */
+.markdown-content {
+  padding: 12px;
+}
+
+.markdown-content p {
+  margin: 0 0 12px 0;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  margin: 16px 0 8px 0;
+}
+
+.markdown-content h1:first-child,
+.markdown-content h2:first-child,
+.markdown-content h3:first-child,
+.markdown-content h4:first-child,
+.markdown-content h5:first-child,
+.markdown-content h6:first-child {
+  margin-top: 0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0 0 12px 0;
+  padding-left: 24px;
+}
+
+.markdown-content li {
+  margin: 4px 0;
+}
+
+.markdown-content pre {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 0 0 12px 0;
+}
+
+.markdown-content code {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-content blockquote {
+  margin: 0 0 12px 0;
+  padding-left: 16px;
+  border-left: 4px solid #ddd;
+  color: #666;
+}
+</style><style type="text/css" data-vite-dev-id="/home/srprabhala/Documents/Learning/llm-council/frontend/src/components/Sidebar.css">.sidebar {
+  width: 260px;
+  background: #f8f8f8;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.sidebar-header {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.sidebar-header h1 {
+  font-size: 18px;
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.new-conversation-btn {
+  width: 100%;
+  padding: 10px;
+  background: #4a90e2;
+  border: 1px solid #4a90e2;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.new-conversation-btn:hover {
+  background: #357abd;
+  border-color: #357abd;
+}
+
+.conversation-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.no-conversations {
+  padding: 16px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+.conversation-item {
+  padding: 12px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.conversation-item:hover {
+  background: #f0f0f0;
+}
+
+.conversation-item.active {
+  background: #e8f0fe;
+  border: 1px solid #4a90e2;
+}
+
+.conversation-title {
+  color: #333;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.conversation-meta {
+  color: #999;
+  font-size: 12px;
+}
+</style><style type="text/css" data-vite-dev-id="/home/srprabhala/Documents/Learning/llm-council/frontend/src/components/Stage1.css">.stage {
+  margin: 24px 0;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.stage-title {
+  margin: 0 0 16px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px 6px 0 0;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: #f0f0f0;
+  color: #333;
+  border-color: #4a90e2;
+}
+
+.tab.active {
+  background: #ffffff;
+  color: #4a90e2;
+  border-color: #4a90e2;
+  border-bottom-color: #ffffff;
+  font-weight: 600;
+}
+
+.tab-content {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.model-name {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 12px;
+  font-family: monospace;
+}
+
+.response-text {
+  color: #333;
+  line-height: 1.6;
+}
+</style><style type="text/css" data-vite-dev-id="/home/srprabhala/Documents/Learning/llm-council/frontend/src/components/Stage2.css">.stage2 {
+  background: #fafafa;
+}
+
+.stage2 h4 {
+  margin: 20px 0 8px 0;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stage2 h4:first-of-type {
+  margin-top: 0;
+}
+
+.stage-description {
+  margin: 0 0 12px 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.aggregate-rankings {
+  background: #f0f7ff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 2px solid #d0e7ff;
+}
+
+.aggregate-rankings h4 {
+  margin: 0 0 12px 0;
+  color: #2a7ae2;
+  font-size: 15px;
+}
+
+.aggregate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aggregate-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #d0e7ff;
+}
+
+.rank-position {
+  color: #2a7ae2;
+  font-weight: 700;
+  font-size: 16px;
+  min-width: 35px;
+}
+
+.rank-model {
+  flex: 1;
+  color: #333;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rank-score {
+  color: #666;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.stage2 .tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.stage2 .tab {
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px 6px 0 0;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.stage2 .tab:hover {
+  background: #f0f0f0;
+  color: #333;
+  border-color: #4a90e2;
+}
+
+.stage2 .tab.active {
+  background: #ffffff;
+  color: #4a90e2;
+  border-color: #4a90e2;
+  border-bottom-color: #ffffff;
+  font-weight: 600;
+}
+
+.stage2 .tab-content {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.ranking-model {
+  color: #888;
+  font-size: 12px;
+  font-family: monospace;
+  margin-bottom: 12px;
+}
+
+.ranking-content {
+  color: #333;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.parsed-ranking {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.parsed-ranking strong {
+  color: #2a7ae2;
+  font-size: 13px;
+}
+
+.parsed-ranking ol {
+  margin: 8px 0 0 0;
+  padding-left: 24px;
+  color: #333;
+}
+
+.parsed-ranking li {
+  margin: 4px 0;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.rank-count {
+  color: #999;
+  font-size: 12px;
+}
+</style><style type="text/css" data-vite-dev-id="/home/srprabhala/Documents/Learning/llm-council/frontend/src/components/Stage3.css">.stage3 {
+  background: #f0fff0;
+  border-color: #c8e6c8;
+}
+
+.final-response {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid #c8e6c8;
+}
+
+.chairman-label {
+  color: #2d8a2d;
+  font-size: 12px;
+  font-family: monospace;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.final-text {
+  color: #333;
+  line-height: 1.7;
+  font-size: 15px;
+}
+</style><style type="text/css" data-vite-dev-id="/home/srprabhala/Documents/Learning/llm-council/frontend/src/components/ChatInterface.css">.chat-interface {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #ffffff;
+}
+
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #666;
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.message-group {
+  margin-bottom: 32px;
+}
+
+.user-message,
+.assistant-message {
+  margin-bottom: 16px;
+}
+
+.message-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.user-message .message-content {
+  background: #f0f7ff;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #d0e7ff;
+  color: #333;
+  line-height: 1.6;
+  max-width: 80%;
+  white-space: pre-wrap;
+}
+
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  color: #666;
+  font-size: 14px;
+}
+
+.stage-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #4a90e2;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.input-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 24px;
+  border-top: 1px solid #e0e0e0;
+  background: #fafafa;
+}
+
+.message-input {
+  flex: 1;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  color: #333;
+  font-size: 15px;
+  font-family: inherit;
+  line-height: 1.5;
+  outline: none;
+  resize: vertical;
+  min-height: 80px;
+  max-height: 300px;
+}
+
+.message-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.message-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+.send-button {
+  padding: 14px 28px;
+  background: #4a90e2;
+  border: 1px solid #4a90e2;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.send-button:hover:not(:disabled) {
+  background: #357abd;
+  border-color: #357abd;
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #ccc;
+  border-color: #ccc;
+}
+</style><style type="text/css" data-vite-dev-id="/home/srprabhala/Documents/Learning/llm-council/frontend/src/App.css">* {
+  box-sizing: border-box;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #ffffff;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+</style></head>
+  <body>
+    <div id="root"><div class="app"><div class="chat-interface"><div class="messages-container"><div class="message-group"></div><div class="message-group"><div class="assistant-message"><div class="stage stage1"><div class="tab-content"><div class="response-text markdown-content"><p><strong>Intelligent Financial Document Analysis – Product Concept &amp; Design</strong></p>
+<hr>
+<h2>1. Executive Summary</h2>
+<p>We will build an “Intelligent Financial Document Analysis” platform that ingests complex financial filings (starting with 10‑Ks), structures them, and allows analysts, risk, and compliance teams to query them with high accuracy and full traceability.</p>
+<p>Differentiators:</p>
+<ul>
+<li><strong>Enterprise‑grade</strong>: Runs on <strong>local / VPC‑hosted LLMs</strong>, with all documents stored and processed within the bank’s environment.</li>
+<li><strong>Auditability &amp; Accuracy</strong>: Answers are grounded in 10‑K source text with <strong>citations down to page and section</strong>, calibrated against <strong>S&amp;P‑style analytical methodologies</strong>.</li>
+<li><strong>Compliance Mode (from P6)</strong>: Generates <strong>gap analyses versus key regulations</strong> (e.g., SOX, Basel, AML/CTF, ESG disclosure rules).</li>
+<li><strong>Market Context (from P10)</strong>: Integrates <strong>live market/news data</strong> via APIs to contextualize answers and risks.</li>
+<li><strong>Unified Tech Stack</strong>: Standardizes on <strong>LlamaIndex</strong> (for data parsing/orchestration) and a single <strong>vector DB (Qdrant)</strong>.</li>
+</ul>
+<p>The initial delivery is a <strong>Streamlit app</strong> that serves as a reference implementation and internal demo, with a clear path to productionizing as an internal web service.</p>
+<hr>
+<h2>2. Problem &amp; Opportunity</h2>
+<h3>Problem</h3>
+<ul>
+<li>Analysts and risk/compliance teams spend <strong>hours per 10‑K</strong> manually:
+<ul>
+<li>Finding specific disclosures (liquidity, contingencies, off‑balance sheet items).</li>
+<li>Comparing disclosures across years or peers.</li>
+<li>Checking for <strong>regulatory coverage</strong> (e.g., required risk factors, internal control disclosures).</li>
+</ul>
+</li>
+<li>Current tools (PDF readers, keyword search) lack:
+<ul>
+<li><strong>Semantic understanding</strong> (same concept, different wording).</li>
+<li><strong>Traceability</strong> (where exactly did this conclusion come from?).</li>
+<li><strong>Integrated external context</strong> (recent news, rating actions, macro developments).</li>
+</ul>
+</li>
+</ul>
+<h3>Opportunity</h3>
+<ul>
+<li>Use <strong>LLM + retrieval</strong> to reduce analysis time, improve thoroughness, and increase consistency:
+<ul>
+<li>Answer complex questions over filings with <strong>machine-verified citations</strong>.</li>
+<li>Automate first-pass <strong>compliance coverage checks</strong>.</li>
+<li>Bring <strong>real-time news and market context</strong> into the analysis in one interface.</li>
+</ul>
+</li>
+<li>Demonstrate we can deploy <strong>AI within regulatory constraints</strong> (privacy, explainability, documentation).</li>
+</ul>
+<hr>
+<h2>3. Target Users &amp; Primary Use Cases</h2>
+<h3>Personas</h3>
+<ol>
+<li><strong>Equity / Credit Analyst</strong>
+<ul>
+<li>Needs: quickly extract insights on business segments, risk factors, liquidity, leverage, covenants.</li>
+</ul>
+</li>
+<li><strong>Risk Officer (Credit / Market / Operational)</strong>
+<ul>
+<li>Needs: understand exposures, capital, risk concentrations, and control frameworks.</li>
+</ul>
+</li>
+<li><strong>Compliance / Legal</strong>
+<ul>
+<li>Needs: check that disclosures meet specific regulatory requirements and identify gaps.</li>
+</ul>
+</li>
+<li><strong>Relationship Manager / Front Office</strong>
+<ul>
+<li>Needs: prepare for client meetings with fast, contextual summaries of a company’s situation.</li>
+</ul>
+</li>
+</ol>
+<h3>Representative Use Cases</h3>
+<ol>
+<li><strong>Q&amp;A with Citations on a Single 10‑K</strong>
+<ul>
+<li>“Summarize the company’s liquidity position and key funding sources. Cite sources.”</li>
+<li>“Where does the 10‑K discuss cyber risk? Provide page and section references.”</li>
+</ul>
+</li>
+<li><strong>Compliance Mode – Regulation Gap Analysis</strong>
+<ul>
+<li>“For this 10‑K, show coverage vs. SEC disclosure requirements for risk factors.”</li>
+<li>“Highlight missing, ambiguous, or weak coverage relevant to Basel operational risk guidelines.”</li>
+</ul>
+</li>
+<li><strong>Market Context Enrichment</strong>
+<ul>
+<li>“Given this 10‑K, what recent events (last 30 days) may impact the company’s risk profile?”</li>
+<li>“Has there been any major litigation or regulatory action since this filing?”</li>
+</ul>
+</li>
+<li><strong>Comparative / Trend Analysis (Phase 2+)</strong>
+<ul>
+<li>Compare risk factor disclosures YoY or vs. peers (stretch goal after MVP).</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>4. Scope &amp; Feature Set (MVP)</h2>
+<h3>4.1 Core: Intelligent 10‑K Q&amp;A</h3>
+<p><strong>User Story:</strong><br>
+As an analyst, I can upload a 10‑K PDF and ask natural-language questions, receiving answers with citations (page and section) so I can trust and verify.</p>
+<p><strong>Key Capabilities:</strong></p>
+<ul>
+<li>Upload one PDF (10‑K) via Streamlit UI.</li>
+<li>Automatically <strong>parse, clean, and structure</strong> the document:
+<ul>
+<li>Extract text, headings, tables (where feasible), and metadata.</li>
+<li>Chunk the document into semantically coherent segments (~500–1,000 tokens) with overlaps.</li>
+<li>Attach metadata: company name, year, form type, section name, page number.</li>
+</ul>
+</li>
+<li><strong>Semantic Q&amp;A with retrieval</strong>:
+<ul>
+<li>Use a RAG (Retrieval Augmented Generation) pipeline:
+<ul>
+<li>Embed question → retrieve top‑k relevant chunks from vector DB.</li>
+<li>LLM generates answer <strong>only using retrieved context</strong>.</li>
+</ul>
+</li>
+<li>Response must:
+<ul>
+<li>Provide a concise answer.</li>
+<li>List citations: [Section, Page, Snippet].</li>
+<li>Option: “Show source text” expandable inline.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3>4.2 Compliance Mode – Regulatory Gap Analysis</h3>
+<p><strong>User Story:</strong><br>
+As a compliance officer, I can run “Compliance Mode” to see how well a 10‑K addresses key regulatory requirements and where gaps exist.</p>
+<p><strong>Inputs:</strong></p>
+<ul>
+<li>Selected regulation set(s), e.g.:
+<ul>
+<li>SEC 10‑K disclosure requirements (e.g., Reg S‑K).</li>
+<li>Basel (for banks) – capital adequacy, risk management disclosures.</li>
+<li>ESG disclosure frameworks (e.g., TCFD) – Phase 2.</li>
+</ul>
+</li>
+<li>An internal library of <strong>regulatory requirements</strong>, each modeled as:
+<ul>
+<li><code>Requirement ID</code></li>
+<li><code>Regulation / Framework</code></li>
+<li><code>Text of requirement</code> (normalized)</li>
+<li><code>Category</code> (risk factor, liquidity, governance, controls, etc.)</li>
+<li><code>Materiality / priority ranking</code>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Core Behavior:</strong></p>
+<p>For each requirement:</p>
+<ol>
+<li>Use vector search to find relevant sections in the 10‑K.</li>
+<li>LLM + rule-based logic to label coverage:
+<ul>
+<li><strong>Covered</strong>: clearly and directly addressed.</li>
+<li><strong>Partially covered</strong>: addressed but incomplete/ambiguous.</li>
+<li><strong>Not found / unclear</strong>: no relevant or sufficient disclosure.</li>
+</ul>
+</li>
+<li>Generate a <strong>Compliance Coverage Report</strong>:
+<ul>
+<li>Summary by category (% covered, partially covered, uncovered).</li>
+<li>Table view: Requirement ID | Description | Coverage Status | Key Citations | Notes.</li>
+<li>LLM-generated commentary: highlight gaps or inconsistencies.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Output Options:</strong></p>
+<ul>
+<li>In‑app interactive view (sortable/filterable table).</li>
+<li>Export as PDF/Excel for audit/compliance documentation.</li>
+</ul>
+<h3>4.3 Market Context – Live News &amp; Events Integration</h3>
+<p><strong>User Story:</strong><br>
+As an analyst, I can see relevant <strong>recent news and events</strong> alongside the 10‑K analysis to understand current risks and opportunities.</p>
+<p><strong>Data Sources (configurable):</strong></p>
+<ul>
+<li>News APIs (e.g., Bloomberg, Refinitiv, FactSet, or public APIs such as NewsAPI for PoC).</li>
+<li>Optional: Ratings feed (S&amp;P/Moody’s/Fitch), price/credit spread data.</li>
+</ul>
+<p><strong>Behavior:</strong></p>
+<ol>
+<li>Detect company identifiers from the 10‑K:
+<ul>
+<li>Ticker, CUSIP/ISIN (if available), company name, sector.</li>
+</ul>
+</li>
+<li>Query news API for <strong>recent news (e.g., last 30/90 days)</strong> for that entity.</li>
+<li>Rank and summarize:
+<ul>
+<li>Filter for materiality (e.g., litigation, regulatory actions, earnings, M&amp;A, credit events).</li>
+<li>Summarize top N stories.</li>
+</ul>
+</li>
+<li>Integrate into answers:
+<ul>
+<li>When user asks: “What new risks have emerged since this filing?”</li>
+<li>System uses:
+<ul>
+<li>Retrieved 10‑K sections for baseline.</li>
+<li>Embedded news articles as additional context.</li>
+</ul>
+</li>
+<li>Output: explanation of how recent events may alter the risk profile, with links to news sources.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>5. User Experience &amp; Flows (MVP)</h2>
+<h3>Flow 1: Core Q&amp;A</h3>
+<ol>
+<li>User opens Streamlit app.</li>
+<li>Selects <strong>Mode</strong>: “Analysis” or “Analysis + Compliance”.</li>
+<li>Uploads 10‑K PDF.</li>
+<li>System shows:
+<ul>
+<li>Parsing status.</li>
+<li>Basic metadata (Company, Filing date, CIK, etc. if parsed).</li>
+</ul>
+</li>
+<li>User types question → hits “Ask”.</li>
+<li>System:
+<ul>
+<li>Retrieves relevant chunks.</li>
+<li>Generates answer with citations.</li>
+</ul>
+</li>
+<li>UI displays:
+<ul>
+<li>Answer.</li>
+<li>Citations list and expandable source snippets.</li>
+<li>Optional “Re-run with stricter grounding” toggle (fewer, more relevant chunks).</li>
+</ul>
+</li>
+</ol>
+<h3>Flow 2: Compliance Mode</h3>
+<ol>
+<li>Same as above, but user switches <strong>“Compliance Mode: ON”</strong>.</li>
+<li>Selects regulation set(s) from dropdown.</li>
+<li>Clicks “Run Compliance Analysis”.</li>
+<li>System processes requirements, runs coverage analysis.</li>
+<li>UI shows:
+<ul>
+<li>Summary dashboard: coverage bars by category.</li>
+<li>Detailed table of requirements with coverage and citations.</li>
+</ul>
+</li>
+<li>User can:
+<ul>
+<li>Drill down on any requirement to see supporting text.</li>
+<li>Export report.</li>
+</ul>
+</li>
+</ol>
+<h3>Flow 3: Market Context</h3>
+<ol>
+<li>After file is processed, the system:
+<ul>
+<li>Identifies entity.</li>
+<li>Fetches news in background.</li>
+</ul>
+</li>
+<li>“Market Context” section shows:
+<ul>
+<li>List of top thematic clusters (e.g., “Litigation”, “Regulatory Investigation”, “Earnings Miss”).</li>
+<li>Summaries and links to full articles.</li>
+</ul>
+</li>
+<li>User can choose to <strong>“Include Market Context”</strong> when asking questions; LLM will then include news context.</li>
+</ol>
+<hr>
+<h2>6. High-Level Technical Design</h2>
+<h3>6.1 Architectural Overview (Logical)</h3>
+<p><strong>Front-End:</strong></p>
+<ul>
+<li>Streamlit app:
+<ul>
+<li>Upload, configuration, display of results.</li>
+<li>Authentication hook (SAML/OIDC/AD in production).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Back-End Services:</strong></p>
+<ol>
+<li>
+<p><strong>Document Ingestion &amp; Parsing Service</strong></p>
+<ul>
+<li>Extract text from PDFs (PDFPlumber, PyMuPDF).</li>
+<li>Use heuristic + LlamaIndex node parsers for:
+<ul>
+<li>Heading detection (Item 1, Item 1A, MD&amp;A, etc.).</li>
+<li>Table extraction (basic support in MVP).</li>
+</ul>
+</li>
+<li>Generate structured “document nodes” with metadata:
+<ul>
+<li><code>doc_id</code>, <code>section_name</code>, <code>page_number</code>, <code>chunk_index</code>, <code>form_type</code>, <code>company_name</code>, etc.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Embedding &amp; Vector Store</strong></p>
+<ul>
+<li>Choose: <strong>Qdrant</strong> as the unified vector DB.</li>
+<li>Embedding model: local or VPC-hosted (e.g., <code>text-embedding-3-large</code> equivalent or an internal model).</li>
+<li>Index:
+<ul>
+<li>One collection per document set, with filters on <code>company</code>, <code>form_type</code>, etc.</li>
+</ul>
+</li>
+<li>Support hybrid retrieval (semantic + BM25) in Phase 2.</li>
+</ul>
+</li>
+<li>
+<p><strong>LLM Orchestration Layer (LlamaIndex)</strong></p>
+<ul>
+<li>Manages the full RAG flow:
+<ul>
+<li>Query parsing.</li>
+<li>Retrieval (top‑k chunks).</li>
+<li>Context construction with strict grounding instructions.</li>
+</ul>
+</li>
+<li>Two main pipelines:
+<ol>
+<li><strong>Standard Q&amp;A pipeline</strong>.</li>
+<li><strong>Compliance Coverage pipeline</strong> (iterates over requirement set).</li>
+</ol>
+</li>
+<li>Uses prompt templates encoded with S&amp;P‑style analytical expectations:
+<ul>
+<li>Emphasize conservative interpretation.</li>
+<li>Require explicit references and avoid speculation.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Compliance Knowledge Base</strong></p>
+<ul>
+<li>A structured store (Postgres/JSON) for regulatory requirements.</li>
+<li>Each requirement is also embedded and stored in Qdrant for semantic matching vs. 10‑K chunks.</li>
+<li>Compliance pipeline:
+<ul>
+<li>For each requirement, retrieve candidate chunks.</li>
+<li>Call LLM with requirement text + candidate chunks.</li>
+<li>Classify coverage, record citations, and rationale.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Market Context Connector</strong></p>
+<ul>
+<li>Connector service (using MCP‑style tooling) to:
+<ul>
+<li>Query external News API.</li>
+<li>Preprocess + embed news items.</li>
+<li>Store in separate or tagged collection in Qdrant.</li>
+</ul>
+</li>
+<li>At query time:
+<ul>
+<li>Retrieve from both 10‑K and news collections.</li>
+<li>LLM merges insights, clearly differentiating “in-filing” vs. “out-of-filing” content.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Storage &amp; Metadata</strong></p>
+<ul>
+<li>Object store (S3/minio) for raw PDFs and parsed JSON.</li>
+<li>Relational DB (Postgres) for:
+<ul>
+<li>Document catalog.</li>
+<li>Run logs / audit trails.</li>
+<li>User queries and responses (if allowed by policy).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h3>6.2 Data Privacy, Security &amp; Governance</h3>
+<ul>
+<li><strong>Local / VPC LLMs</strong>:
+<ul>
+<li>Host open-source models (e.g., Llama 3, Mistral) or private endpoints; no customer/PII leaves our infra.</li>
+</ul>
+</li>
+<li><strong>Access Control</strong>:
+<ul>
+<li>Integrate with corporate SSO for user identity.</li>
+<li>Implement role-based access (e.g., compliance-only features).</li>
+</ul>
+</li>
+<li><strong>Audit Trails</strong>:
+<ul>
+<li>Log: who uploaded what, when, which queries were run, and responses (for compliance and model monitoring).</li>
+</ul>
+</li>
+<li><strong>Model Governance</strong>:
+<ul>
+<li>Keep all prompt templates and evaluation datasets versioned.</li>
+<li>Support periodic re-evaluation and backtesting on a standard 10‑K set.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>7. Requirements</h2>
+<h3>7.1 Functional</h3>
+<ol>
+<li>Upload and parse 10‑K PDFs (MVP: 1 at a time, later: batch).</li>
+<li>Embed and index documents in Qdrant.</li>
+<li>Provide natural-language Q&amp;A with:
+<ul>
+<li>At least top‑3 citations with page/section info.</li>
+</ul>
+</li>
+<li>Compliance Mode:
+<ul>
+<li>Run coverage check vs. chosen regulation sets.</li>
+<li>Label coverage with 3 levels and provide citation evidence.</li>
+<li>Exportable coverage report.</li>
+</ul>
+</li>
+<li>Market Context:
+<ul>
+<li>Pull and summarize relevant news for uploaded entity.</li>
+<li>Option to include/exclude market context in answers.</li>
+</ul>
+</li>
+<li>Admin:
+<ul>
+<li>Allow admin to update regulatory requirement templates.</li>
+<li>Inspect logs for audits.</li>
+</ul>
+</li>
+</ol>
+<h3>7.2 Non-Functional</h3>
+<ul>
+<li><strong>Accuracy</strong>:
+<ul>
+<li>Target: ≥80% precision on QA benchmarks for known questions vs. 10‑K.</li>
+<li>No hallucinated citations; if unsure, the system must say “Not found in the filing.”</li>
+</ul>
+</li>
+<li><strong>Latency</strong>:
+<ul>
+<li>Q&amp;A response: ≤ ~8–10 seconds for typical queries (MVP).</li>
+<li>Compliance run: may be longer (1–3 minutes), but must show progress.</li>
+</ul>
+</li>
+<li><strong>Scalability</strong>:
+<ul>
+<li>Support hundreds of concurrent users in Phase 2.</li>
+</ul>
+</li>
+<li><strong>Reliability</strong>:
+<ul>
+<li>Clear error handling (file too large, parsing errors).</li>
+</ul>
+</li>
+<li><strong>Security</strong>:
+<ul>
+<li>All data encrypted in transit and at rest.</li>
+<li>No external data sharing beyond configured APIs (news).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>8. Implementation Phases</h2>
+<p><strong>Phase 0 – Design &amp; Alignment (2–3 weeks)</strong></p>
+<ul>
+<li>Validate target users and success metrics with Risk/Compliance/Research leads.</li>
+<li>Finalize regulation sets and initial news sources.</li>
+<li>Confirm infra: LLM hosting, Qdrant, security requirements.</li>
+</ul>
+<p><strong>Phase 1 – Core RAG + Streamlit MVP (4–6 weeks)</strong></p>
+<ul>
+<li>Implement parsing, embedding, Q&amp;A with citations on single 10‑Ks.</li>
+<li>Basic Market Context (fetch + summarize news; separate section).</li>
+<li>Internal demo for selected analysts.</li>
+</ul>
+<p><strong>Phase 2 – Compliance Mode (4–6 weeks)</strong></p>
+<ul>
+<li>Build regulatory knowledge base and compliance pipeline.</li>
+<li>Build coverage dashboard + export.</li>
+<li>Evaluation against manual compliance assessments.</li>
+</ul>
+<p><strong>Phase 3 – Hardening &amp; Extensions (6–8 weeks)</strong></p>
+<ul>
+<li>Performance tuning, security review, observability.</li>
+<li>Batch processing, comparative analysis (YoY / peer).</li>
+<li>Deeper table handling, additional document types (10‑Q, 8‑K, annual reports).</li>
+</ul>
+<hr>
+<h2>9. Success Metrics</h2>
+<ul>
+<li><strong>Efficiency</strong>:
+<ul>
+<li>Reduce time to answer complex filing questions by <strong>50%+</strong> in pilot teams.</li>
+</ul>
+</li>
+<li><strong>Coverage &amp; Quality</strong>:
+<ul>
+<li>Alignment ≥80% with human experts on a curated benchmark of questions/gaps.</li>
+</ul>
+</li>
+<li><strong>Adoption</strong>:
+<ul>
+<li>X analysts/compliance officers using the tool weekly within Y months of pilot.</li>
+</ul>
+</li>
+<li><strong>Risk/Compliance</strong>:
+<ul>
+<li>Positive feedback from Compliance/Risk on explainability and auditability.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<p>This specification can be converted into a leadership‑ready deck by:</p>
+<ul>
+<li>Lifting the <strong>Executive Summary, Problem, Opportunity, and Differentiators</strong> into the first 3–4 slides.</li>
+<li>Turning <strong>User Personas &amp; Use Cases</strong> into visual scenarios.</li>
+<li>Simplifying the <strong>Architecture</strong> into 1–2 diagrams (User → App → LLM/RAG → Data Sources).</li>
+<li>Summarizing <strong>Phases &amp; Metrics</strong> as roadmap and ROI slides.</li>
+</ul></div></div></div></div></div><div></div></div></div></div></div>
+    <script type="module" src="./frontend_files/main.jsx"></script>
+  
+
+</body></html>
